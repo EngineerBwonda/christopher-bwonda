@@ -1,0 +1,125 @@
+.section {
+  padding: 20px 0 72px;
+  overflow: hidden;
+}
+
+.container {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.heading {
+  margin: 0 24px 28px;
+  color: #eef5ff;
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.track {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.marquee {
+  width: max-content;
+  display: flex;
+  animation: scroll-left 34s linear infinite;
+  will-change: transform;
+}
+
+.reverse {
+  animation-name: scroll-right;
+  animation-duration: 38s;
+}
+
+.sequence {
+  display: grid;
+  grid-template-columns: repeat(16, 260px);
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.logoCard {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid rgba(119, 143, 168, 0.12);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(17, 31, 52, 0.98), rgba(10, 22, 38, 0.98));
+  color: #cbd9e8;
+  box-shadow: 0 14px 24px rgba(2, 8, 18, 0.12);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.logoIcon {
+  width: 34px;
+  height: 34px;
+}
+
+.track:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding-bottom: 48px;
+  }
+
+  .heading {
+    margin-inline: 16px;
+  }
+
+  .sequence {
+    grid-template-columns: repeat(16, 210px);
+  }
+
+  .logoCard {
+    height: 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .reverse {
+    animation: none;
+  }
+
+  .marquee {
+    transform: translateX(-25%);
+  }
+}
+
+:global(html[data-theme="light"]) .heading {
+  color: #182536;
+}
+
+:global(html[data-theme="light"]) .logoCard {
+  border-color: rgba(71, 85, 105, 0.16);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(242, 246, 250, 0.98));
+  color: #334155;
+  box-shadow: 0 14px 24px rgba(31, 51, 72, 0.07);
+}

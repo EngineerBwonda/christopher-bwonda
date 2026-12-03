@@ -1,0 +1,50 @@
+.container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.contactBtn {
+  background-color: var(--accent-color);
+  color: #07101d;
+  font-weight: 700;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  transition: all 180ms ease;
+  text-decoration: none;
+}
+
+.contactBtn:hover {
+  box-shadow: 0 10px 30px rgba(85, 214, 190, 0.18);
+  background: var(--accent-bright);
+  color: #07101d;
+  transform: translateY(-2px);
+}
+
+.iconGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.iconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: rgba(13, 25, 41, 0.78);
+  color: #d7e2ee;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 180ms ease;
+}
+
+.iconBox:hover {
+  background-color: rgba(85, 214, 190, 0.08);
+  border-color: rgba(85, 214, 190, 0.3);
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
