@@ -16,7 +16,7 @@ const Hero = () => {
 
           <p className={styles.kicker}>Hello, I&apos;m</p>
           <h1 className={styles.title}>
-            Christopher``
+            Christopher
             <span>Bwonda.</span>
           </h1>
           <h2 className={styles.role}>
