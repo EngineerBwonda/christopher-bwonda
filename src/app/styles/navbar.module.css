@@ -2,6 +2,314 @@
   border-bottom: 1px solid var(--nav-border);
   background: var(--navbar-background, rgba(7, 16, 29, 0.82));
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease;
+}
+
+.navShell {
+  width: min(1180px, calc(100% - 48px));
+  height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: var(--accent-color);
+  font-weight: bold;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  font-family: monospace;
+  text-decoration: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.logo:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.logo span {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 1.25rem;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navLink {
+  position: relative;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 10px 12px;
+  transition:
+    color 180ms ease,
+    background 180ms ease;
+  font-family: var(--font-geist-mono), monospace;
+  border-radius: 8px;
+}
+
+/* Animated underline on hover + active */
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.navLink:hover {
+  color: var(--accent-color);
+  background: rgba(85, 214, 190, 0.06);
+}
+
+.navLink:hover::after,
+.navLinkActive::after {
+  transform: scaleX(1);
+}
+
+.navLinkActive {
+  color: var(--accent-color);
+}
+
+/* --- Theme button with rotate animation --- */
+.themeButton {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--nav-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.themeButton:hover {
+  color: var(--accent-color);
+  background: rgba(85, 214, 190, 0.08);
+  border-color: rgba(85, 214, 190, 0.3);
+  transform: scale(1.05);
+}
+
+.themeButton:active {
+  transform: scale(0.92);
+}
+
+.themeIcon {
+  display: grid;
+  place-items: center;
+  animation: spinIn 350ms ease;
+}
+
+@keyframes spinIn {
+  from {
+    transform: rotate(-90deg) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- Hamburger menu --- */
+.menuButton {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--nav-border);
+  border-radius: 10px;
+  background: transparent;
+  padding: 11px;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.menuButton:hover {
+  background: rgba(85, 214, 190, 0.06);
+  border-color: rgba(85, 214, 190, 0.3);
+}
+
+.menuButton span {
+  display: block;
+  height: 2px;
+  margin: 4px 0;
+  background: var(--text-color);
+  border-radius: 2px;
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+
+/* --- Mobile overlay --- */
+.overlay {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .navShell {
+    width: min(100% - 32px, 1180px);
+    height: 68px;
+  }
+
+  .menuButton {
+    display: block;
+  }
+
+  .menuOpen span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menuOpen span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .menuOpen span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Overlay dims the rest of the page */
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 68px 0 0 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 200ms ease,
+      visibility 200ms ease;
+    z-index: 90;
+  }
+
+  .overlayOpen {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .navLinks {
+    position: absolute;
+    top: 68px;
+    left: 16px;
+    right: 16px;
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--nav-border);
+    border-radius: 14px;
+    background: var(--mobile-nav-background, rgba(7, 16, 29, 0.98));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.98);
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease,
+      visibility 200ms ease;
+    z-index: 95;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .navLinksOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .navLink {
+    font-size: 0.85rem;
+    padding: 14px 16px;
+  }
+
+  .navLink::after {
+    display: none;
+  }
+
+  .navLinkActive {
+    background: rgba(85, 214, 190, 0.08);
+  }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .navLink::after,
+  .themeIcon,
+  .navLinks,
+  .menuButton span,
+  .overlay {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* --- Light theme --- */
+:global(html[data-theme="light"]) .navbar {
+  --navbar-background: rgba(247, 250, 253, 0.88);
+  --mobile-nav-background: rgba(247, 250, 253, 0.98);
+}
+
+:global(html[data-theme="light"]) .navLink {
+  color: #536274;
+}
+
+:global(html[data-theme="light"]) .navLink:hover,
+:global(html[data-theme="light"]) .navLinkActive {
+  color: #146b82;
+  background: rgba(20, 107, 130, 0.07);
+}
+
+:global(html[data-theme="light"]) .themeButton {
+  color: #334155;
+}
+
+:global(html[data-theme="light"]) .menuButton span {
+  background: #334155;
+}
+
+:global(html[data-theme="light"]) .overlay {
+  background: rgba(15, 23, 42, 0.25);
+}
+
+/* .navbar {
+  border-bottom: 1px solid var(--nav-border);
+  background: var(--navbar-background, rgba(7, 16, 29, 0.82));
+  backdrop-filter: blur(18px);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -161,4 +469,4 @@
 
 :global(html[data-theme="light"]) .menuButton span {
   background: #334155;
-}
+} */
