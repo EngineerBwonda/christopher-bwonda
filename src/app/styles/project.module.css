@@ -73,6 +73,7 @@
 }
 
 .preview {
+  position: relative;
   height: 190px;
   overflow: hidden;
   padding: 14px 14px 0;
@@ -83,6 +84,33 @@
       transparent 62%
     ),
     #0a1627;
+}
+
+.previewWithImage {
+  padding: 0;
+  background: #0a1627;
+}
+
+.previewImage {
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 300ms ease;
+}
+
+.previewWithImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 12, 24, 0),
+    rgba(5, 12, 24, 0.12)
+  );
+  pointer-events: none;
+}
+
+.card:hover .previewImage {
+  transform: scale(1.025);
 }
 
 .automation {

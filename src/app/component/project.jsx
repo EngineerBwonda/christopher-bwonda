@@ -1,67 +1,124 @@
-import { FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
+// const projects = [
+//   {
+//     title: "Nexus Africa",
+//     category: "Digital solutions website",
+//     description:
+//       "A modern digital solutions website showcasing web development, mobile applications, custom software and digital marketing services.",
+//     technologies: ["Next.js", "React", "CSS Modules", "Tailwind", "Supabase"],
+//     imageUrl:
+//       "https://image.thum.io/get/width/1200/crop/800/noanimate/https://nexus-africa-two.vercel.app/",
+//     liveUrl: "https://nexus-africa-two.vercel.app/",
+//     sourceUrl: "https://github.com",
+//   },
+//   {
+//     title: "Pamati Company",
+//     category: "Corporate website",
+//     description:
+//       "A corporate website for an international commodities trading business, featuring global markets, investment solutions and supply chain management.",
+//     technologies: ["Next.js", "Node.js", "Supabase", "Bootstrap", "Sender"],
+//     imageUrl:
+//       "https://image.thum.io/get/width/1200/crop/800/noanimate/https://pamati-company-v4qj.vercel.app/",
+//     liveUrl: "https://pamati-company-v4qj.vercel.app/",
+//     sourceUrl: "https://github.com",
+//   },
+//   {
+//     title: "Senate Liaison Office System",
+//     category: "Enterprise management system",
+//     description:
+//       "An institutional management platform featuring document management, correspondence tracking, meeting coordination, delegation management, real-time team chat and role-based dashboards.",
+//     technologies: ["Next.js", "Express", "PostgreSQL", "Tailwind", "Supabase"],
+//     imageUrl: "/projects/senate-dashboard.png",
+//     liveUrl: "YOUR_SENATE_APP_URL",
+//     sourceUrl: "YOUR_GITHUB_URL",
+//   },
+// ];
+
+//==================================================================================================================================================================================================
+import Image from "next/image";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import styles from "../styles/project.module.css";
 
 const projects = [
   {
     title: "Nexus Africa",
-    category: "Personal website",
+    category: "Digital solutions website",
     description:
-      "A responsive portfolio for introducing my work, sharing the technologies I use, and making it easy to get in touch.",
-    technologies: ["Next.js", "React", "CSS Modules"],
+      "A modern digital solutions website showcasing professional web development, mobile applications, custom software and digital marketing services. Designed with a responsive interface to communicate brand value, showcase services and convert visitors into potential clients.",
+    technologies: ["Next.js", "React", "CSS Modules", " Tailwind", "Supabase"],
     visual: "portfolio",
+    imageUrl: "/nexus.png",
     liveUrl: "https://nexus-africa-two.vercel.app/",
     sourceUrl: "https://github.com",
   },
   {
-    title: "Panati Company",
-    category: "Automation",
+    title: "Pamati Company",
+    category: "Corporate website",
     description:
-      "A home for scripts and integrations that simplify repeatable tasks and connect everyday development workflows.",
-    technologies: ["Python", "Node.js", "n8n"],
+      "A professional corporate website for an international commodities trading business, featuring investment solutions, global commodity markets, supply chain management and logistics services. Built to establish brand credibility and connect businesses with global trading opportunities.",
+    technologies: ["Nextjs", "Node.js", "supabase", "bootstrap", "sender"],
     visual: "automation",
-    liveUrl: "https://pamati-company-wheat.vercel.app/",
+    imageUrl: "/pamati.png",
+    liveUrl: "https://pamati-company-v4qj.vercel.app/",
     sourceUrl: "https://github.com",
   },
   {
-    title: "Full-stack Web App",
+    title: "Office Management System",
     category: "Web application",
     description:
-      "A full-stack application concept combining a clear, accessible interface with a structured API and persistent data.",
-    technologies: ["React", "Express", "MySQL"],
+      "A comprehensive institutional management system streamlining  Office operations through document management, correspondence tracking, meeting coordination, delegation management, real-time team chat, reporting and role-based access control.",
+    technologies: ["Nextjs", "Express", "Postgres", "Tailwind", "Supabase"],
     visual: "webapp",
+    imageUrl: "/office-site.png",
     liveUrl: "https://your-webapp-url.com",
     sourceUrl: "https://github.com",
   },
 ];
 
-function ProjectPreview({ variant, url, title }) {
+function ProjectPreview({ variant, imageUrl, url, title }) {
   const content = (
-    <div className={`${styles.preview} ${styles[variant]}`} aria-hidden="true">
-      <div className={styles.previewBar}>
-        <span />
-        <span />
-        <span />
-        <i />
-      </div>
-      <div className={styles.previewContent}>
-        <div className={styles.previewSidebar}>
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className={styles.previewMain}>
-          <span className={styles.previewTitle} />
-          <span className={styles.previewSubtitle} />
-          <div className={styles.previewTiles}>
+    <div
+      className={`${styles.preview} ${styles[variant]} ${
+        imageUrl ? styles.previewWithImage : ""
+      }`}
+      aria-hidden="true"
+    >
+      {imageUrl ? (
+        <Image
+          src={imageUrl}
+          alt=""
+          fill
+          sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) 50vw, 33vw"
+          className={styles.previewImage}
+        />
+      ) : (
+        <>
+          <div className={styles.previewBar}>
             <span />
             <span />
             <span />
+            <i />
           </div>
-          <span className={styles.previewLine} />
-          <span className={styles.previewLine} />
-        </div>
-      </div>
+          <div className={styles.previewContent}>
+            <div className={styles.previewSidebar}>
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className={styles.previewMain}>
+              <span className={styles.previewTitle} />
+              <span className={styles.previewSubtitle} />
+              <div className={styles.previewTiles}>
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className={styles.previewLine} />
+              <span className={styles.previewLine} />
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 
@@ -103,6 +160,7 @@ export default function Project() {
             <article className={styles.card} key={project.title}>
               <ProjectPreview
                 variant={project.visual}
+                imageUrl={project.imageUrl}
                 url={project.liveUrl || project.sourceUrl}
                 title={project.title}
               />
@@ -167,6 +225,7 @@ export default function Project() {
     </section>
   );
 }
+//==================================================================================================================================================================================================
 
 // import { FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
 // import styles from "../styles/project.module.css";
