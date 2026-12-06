@@ -24,7 +24,9 @@ const Footer = () => (
         </div>
         <a
           className={styles.ctaButton}
-          href="mailto:christopherbwonda3@gmail.com"
+          href="https://wa.me/+254703275941"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           Start a conversation
           <FiArrowUpRight aria-hidden="true" />
